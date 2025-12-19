@@ -51,8 +51,6 @@ body {
 
 .sprite-editor {
   border: 1px solid black;
-  width: 512px;
-  height: 512px;
   background-color: #140c1c;
   outline: 4px solid whitesmoke;
 }

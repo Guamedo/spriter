@@ -1,5 +1,5 @@
-const EDITOR_WIDTH: number = 512;
-const EDITOR_HEIGHT: number = 512;
+const EDITOR_WIDTH = 512;
+const EDITOR_HEIGHT = 512;
 
 const COLOR_PALETTE: string[] = [
   '#140c1c',
@@ -27,7 +27,7 @@ let drawContext: CanvasRenderingContext2D | null = null;
 const EDITOR_PIXEL_WIDTH = EDITOR_WIDTH / 8;
 const EDITOR_PIXEL_HEIGHT = EDITOR_HEIGHT / 8;
 
-let editorPixels = new Array(8).fill(0).map((x) => new Array(8).fill(0));
+let editorPixels: number[][] = new Array(8).fill(0).map((x) => new Array(8).fill(0));
 const hoverPosition = { x: -1, y: -1 };
 
 document.addEventListener('DOMContentLoaded', main);
@@ -106,7 +106,7 @@ function updateCanvas() {
     for (let y = 0; y < 8; y++) {
       const X = x * EDITOR_PIXEL_WIDTH;
       const Y = y * EDITOR_PIXEL_HEIGHT;
-      const color = COLOR_PALETTE[editorPixels[y]?.[x]] ?? '';
+      const color = COLOR_PALETTE[editorPixels[y]?.[x] ?? 0] ?? '';
 
       drawContext.fillStyle = color;
       drawContext.fillRect(X, Y, EDITOR_PIXEL_WIDTH, EDITOR_PIXEL_HEIGHT);
